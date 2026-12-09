@@ -50,3 +50,38 @@ add_action('init', function () {
         'taxonomies'    => ['post_tag'],
     ]);
 });
+
+/**
+ * Wire #sng_drawer and #sng_search links in mobile fixed footer menu to SANGO native drawer and search modal.
+ */
+add_action('wp_footer', function () {
+    if (!wp_is_mobile()) {
+        return;
+    }
+    ?>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('a[href="#sng_drawer"]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('drawer__input');
+      if (input) input.checked = !input.checked;
+    });
+  });
+  document.querySelectorAll('a[href="#sng_search"]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('header-search-input');
+      if (input) {
+        input.checked = !input.checked;
+        if (input.checked) {
+          var field = document.querySelector('.header-search__modal .searchform__input');
+          if (field) setTimeout(function () { field.focus(); }, 50);
+        }
+      }
+    });
+  });
+});
+</script>
+    <?php
+}, 99);
