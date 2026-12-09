@@ -4,7 +4,7 @@ Theme URI: https://www.pochizo.com
 Description: Custom child theme for SANGO on pochizo.com
 Author: Daigo Suhara
 Template: sango-theme
-Version: 1.4.0
+Version: 1.4.1
 */
 
 /* ==========================================================================
@@ -17,10 +17,10 @@ Version: 1.4.0
   --pz-text: #0f172a;
   --pz-text-muted: #475569;
   --pz-text-subtle: #64748b;
-  --pz-accent: #3b5bdb;
-  --pz-accent-hover: #2f49b5;
-  --pz-accent-soft: #eef2ff;
-  --pz-accent-border: #c7d2fe;
+  --pz-accent: #5b9bd5;
+  --pz-accent-hover: #4285c4;
+  --pz-accent-soft: #eff6ff;
+  --pz-accent-border: #bfdbfe;
   --pz-border: #e2e8f0;
   --pz-border-strong: #cbd5e1;
   --pz-code-bg: #0f172a;
@@ -33,9 +33,9 @@ Version: 1.4.0
   --pz-transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 
   /* SANGO preset color & spacing variables */
-  --wp--preset--color--sango-main: #3b5bdb;
-  --wp--preset--color--sango-pastel: #eef2ff;
-  --wp--preset--color--sango-accent: #4f46e5;
+  --wp--preset--color--sango-main: #5b9bd5;
+  --wp--preset--color--sango-pastel: #eff6ff;
+  --wp--preset--color--sango-accent: #7ec4cf;
   --wp--custom--entry--gap: 20px;
 }
 
@@ -150,7 +150,7 @@ a:hover {
   font-weight: 600 !important;
   letter-spacing: 0.02em;
   padding: 2px 10px !important;
-  box-shadow: 0 2px 6px rgba(59, 91, 219, 0.22);
+  box-shadow: 0 2px 6px rgba(91, 155, 213, 0.25);
 }
 
 .pubdate,
@@ -371,7 +371,7 @@ a:hover {
 .wp-block-search__input:focus {
   outline: none;
   border-color: var(--pz-accent) !important;
-  box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.15);
+  box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.2);
 }
 
 .wp-block-search__button,
