@@ -4,7 +4,7 @@ Theme URI: https://www.pochizo.com
 Description: Custom child theme for SANGO on pochizo.com
 Author: Daigo Suhara
 Template: sango-theme
-Version: 1.8.2
+Version: 1.8.3
 */
 
 /* ==========================================================================
@@ -232,7 +232,7 @@ a:hover {
 
 .entry-content h2 {
   position: relative;
-  background: linear-gradient(90deg, var(--pz-blue-soft) 0%, #fff6fa 100%) !important;
+  background: var(--pz-blue-soft) !important;
   color: var(--pz-text) !important;
   border: none !important;
   border-left: 5px solid var(--pz-blue) !important;
