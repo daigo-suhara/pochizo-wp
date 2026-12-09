@@ -4,38 +4,38 @@ Theme URI: https://www.pochizo.com
 Description: Custom child theme for SANGO on pochizo.com
 Author: Daigo Suhara
 Template: sango-theme
-Version: 1.6.2
+Version: 1.7.0
 */
 
 /* ==========================================================================
-   1. Design Tokens (Modern Light × Slate Indigo)
+   1. Design Tokens (Warm Cafe × Dusty Mocha)
    ========================================================================== */
 :root {
-  --pz-bg: #f8fafc;
+  --pz-bg: #faf8f5;
   --pz-surface: #ffffff;
-  --pz-surface-subtle: #f1f5f9;
-  --pz-text: #0f172a;
-  --pz-text-muted: #475569;
-  --pz-text-subtle: #64748b;
-  --pz-accent: #5b9bd5;
-  --pz-accent-hover: #4285c4;
-  --pz-accent-soft: #eff6ff;
-  --pz-accent-border: #bfdbfe;
-  --pz-border: #e2e8f0;
-  --pz-border-strong: #cbd5e1;
-  --pz-code-bg: #0f172a;
-  --pz-code-text: #e2e8f0;
+  --pz-surface-subtle: #f5f0ea;
+  --pz-text: #2d2622;
+  --pz-text-muted: #5c514a;
+  --pz-text-subtle: #877b73;
+  --pz-accent: #a68263;
+  --pz-accent-hover: #8c6a4d;
+  --pz-accent-soft: #f7f1eb;
+  --pz-accent-border: #dfd1c3;
+  --pz-border: #eae2d9;
+  --pz-border-strong: #d6c9bc;
+  --pz-code-bg: #241f1c;
+  --pz-code-text: #f3ece4;
   --pz-radius: 12px;
   --pz-radius-sm: 8px;
-  --pz-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.04);
-  --pz-shadow-md: 0 10px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --pz-shadow-sm: 0 1px 2px rgba(45, 38, 34, 0.04), 0 2px 8px rgba(45, 38, 34, 0.04);
+  --pz-shadow-md: 0 10px 24px rgba(45, 38, 34, 0.08), 0 2px 6px rgba(45, 38, 34, 0.04);
   --pz-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --pz-transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 
   /* SANGO preset color & spacing variables */
-  --wp--preset--color--sango-main: #5b9bd5;
-  --wp--preset--color--sango-pastel: #eff6ff;
-  --wp--preset--color--sango-accent: #7ec4cf;
+  --wp--preset--color--sango-main: #a68263;
+  --wp--preset--color--sango-pastel: #f7f1eb;
+  --wp--preset--color--sango-accent: #c4a484;
   --wp--custom--entry--gap: 20px;
 }
 
@@ -49,8 +49,8 @@ html {
 body {
   background-color: var(--pz-bg) !important;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(166, 130, 99, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(166, 130, 99, 0.07) 1px, transparent 1px);
   background-size: 32px 32px;
   color: var(--pz-text);
   -webkit-font-smoothing: antialiased;
@@ -148,7 +148,7 @@ a:hover {
   font-weight: 600 !important;
   letter-spacing: 0.02em;
   padding: 2px 10px !important;
-  box-shadow: 0 2px 6px rgba(91, 155, 213, 0.25);
+  box-shadow: 0 2px 6px rgba(166, 130, 99, 0.28);
 }
 
 .pubdate,
@@ -278,7 +278,7 @@ a:hover {
 }
 
 .entry-content tbody tr:hover {
-  background: #f8fafc;
+  background: var(--pz-bg);
 }
 
 /* Images & Gallery */
@@ -358,7 +358,7 @@ a:hover {
 .wp-block-search__input:focus {
   outline: none;
   border-color: var(--pz-accent) !important;
-  box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.2);
+  box-shadow: 0 0 0 3px rgba(166, 130, 99, 0.18);
 }
 
 .wp-block-search__button,
@@ -415,7 +415,7 @@ a:hover {
    ========================================================================== */
 .footer {
   position: relative;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  background: linear-gradient(180deg, #ffffff 0%, var(--pz-bg) 100%) !important;
   color: var(--pz-text-muted) !important;
   border-top: 1px solid var(--pz-border);
   margin-top: 3.5rem;
