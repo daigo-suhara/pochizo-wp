@@ -4,14 +4,14 @@ Theme URI: https://www.pochizo.com
 Description: Custom child theme for SANGO on pochizo.com
 Author: Daigo Suhara
 Template: sango-theme
-Version: 1.8.6
+Version: 1.8.7
 */
 
 /* ==========================================================================
    1. Design Tokens (Pop Pastel Multi-Color)
    ========================================================================== */
 :root {
-  --pz-bg: #fffefb;
+  --pz-bg: #f4f7fa;
   --pz-surface: #ffffff;
   --pz-surface-subtle: #f4f9ff;
   --pz-text: #2b3445;
@@ -59,12 +59,7 @@ html {
 
 body {
   background-color: var(--pz-bg) !important;
-  background-image:
-    radial-gradient(rgba(40, 167, 225, 0.14) 2px, transparent 2px),
-    radial-gradient(rgba(46, 196, 182, 0.13) 2px, transparent 2px),
-    radial-gradient(rgba(255, 183, 3, 0.15) 1.5px, transparent 1.5px);
-  background-size: 48px 48px, 48px 48px, 72px 72px;
-  background-position: 0 0, 24px 24px, 12px 36px;
+  background-image: none !important;
   color: var(--pz-text);
   -webkit-font-smoothing: antialiased;
 }
