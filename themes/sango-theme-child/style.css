@@ -4,7 +4,7 @@ Theme URI: https://www.pochizo.com
 Description: Custom child theme for SANGO on pochizo.com
 Author: Daigo Suhara
 Template: sango-theme
-Version: 1.3.0
+Version: 1.4.0
 */
 
 /* ==========================================================================
@@ -424,17 +424,93 @@ a:hover {
 }
 
 /* ==========================================================================
-   9. Footer
+   9. Footer (Modern Minimal with Subtle Top Accent)
    ========================================================================== */
 .footer {
-  background-color: var(--pz-surface) !important;
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
   color: var(--pz-text-muted) !important;
   border-top: 1px solid var(--pz-border);
+  margin-top: 3.5rem;
 }
 
-.footer a,
-.footer .footer-menu__btn,
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--pz-accent) 50%, transparent 100%);
+  opacity: 0.65;
+}
+
+.footer .footer-menu {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+  background: transparent !important;
+}
+
+.footer .footer-menu__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.35rem !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--pz-border) !important;
+  background: var(--pz-surface) !important;
+  color: var(--pz-text) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: var(--pz-shadow-sm);
+  transition: all var(--pz-transition);
+}
+
+.footer .footer-menu__btn:hover {
+  border-color: var(--pz-accent-border) !important;
+  background: var(--pz-accent-soft) !important;
+  color: var(--pz-accent) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--pz-shadow-md);
+}
+
+.footer .footer-menu nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer .footer-menu nav a {
+  color: var(--pz-text-muted) !important;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.25rem 0;
+  transition: color var(--pz-transition);
+}
+
+.footer .footer-menu nav a:hover {
+  color: var(--pz-accent) !important;
+}
+
 .footer .copyright {
+  margin: 1.75rem auto 0 !important;
+  padding: 1.25rem 0 0 !important;
+  max-width: 640px;
+  border-top: 1px solid var(--pz-border);
+  color: var(--pz-text-subtle) !important;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.footer a {
   color: var(--pz-text-muted) !important;
 }
 
