@@ -21,3 +21,32 @@ add_action('wp_enqueue_scripts', function () {
         $version
     );
 }, 100);
+
+/**
+ * Register "Work" custom post type to separate portfolio/works from blog posts.
+ */
+add_action('init', function () {
+    register_post_type('work', [
+        'labels' => [
+            'name'               => 'Work',
+            'singular_name'      => 'Work',
+            'add_new'            => '新規追加',
+            'add_new_item'       => 'Workを追加',
+            'edit_item'          => 'Workを編集',
+            'new_item'           => '新しいWork',
+            'view_item'          => 'Workを表示',
+            'search_items'       => 'Workを検索',
+            'not_found'          => 'Workが見つかりません',
+            'not_found_in_trash' => 'ゴミ箱にWorkはありません',
+            'all_items'          => 'Work一覧',
+        ],
+        'public'        => true,
+        'has_archive'   => true,
+        'show_in_rest'  => true,
+        'menu_position' => 5,
+        'menu_icon'     => 'dashicons-portfolio',
+        'rewrite'       => ['slug' => 'work', 'with_front' => false],
+        'supports'      => ['title', 'editor', 'thumbnail', 'excerpt', 'revisions', 'custom-fields'],
+        'taxonomies'    => ['post_tag'],
+    ]);
+});
