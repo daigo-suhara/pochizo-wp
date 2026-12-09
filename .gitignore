@@ -1,0 +1,4 @@
+.DS_Store
+*.zip
+# Prevent accidental commit of paid SANGO parent theme
+themes/sango-theme/
