@@ -4,7 +4,7 @@ Theme URI: https://www.pochizo.com
 Description: Custom child theme for SANGO on pochizo.com
 Author: Daigo Suhara
 Template: sango-theme
-Version: 1.5.1
+Version: 1.5.2
 */
 
 /* ==========================================================================
@@ -489,28 +489,9 @@ a:hover {
   background: transparent !important;
 }
 
-.footer .footer-menu__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 1.35rem !important;
-  border-radius: 999px !important;
-  border: 1px solid var(--pz-border) !important;
-  background: var(--pz-surface) !important;
-  color: var(--pz-text) !important;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  box-shadow: var(--pz-shadow-sm);
-  transition: all var(--pz-transition);
-}
-
-.footer .footer-menu__btn:hover {
-  border-color: var(--pz-accent-border) !important;
-  background: var(--pz-accent-soft) !important;
-  color: var(--pz-accent) !important;
-  transform: translateY(-2px);
-  box-shadow: var(--pz-shadow-md);
+.footer .footer-menu__btn,
+.footer .footer-menu > div:has(.footer-menu__btn) {
+  display: none !important;
 }
 
 .footer .footer-menu nav ul {
@@ -518,7 +499,7 @@ a:hover {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem 1.5rem;
-  margin: 1.5rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
