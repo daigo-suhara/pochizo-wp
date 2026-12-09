@@ -8,11 +8,58 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Enqueue child theme stylesheet after SANGO parent styles.
+ * Enqueue child theme stylesheet and highlight.js for syntax highlighting.
  */
 add_action('wp_enqueue_scripts', function () {
     $style_path = get_stylesheet_directory() . '/style.css';
     $version    = file_exists($style_path) ? (string) filemtime($style_path) : '1.0.0';
+
+    if (is_singular()) {
+        wp_enqueue_style(
+            'pochizo-hljs-style',
+            'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css',
+            [],
+            '11.11.1'
+        );
+        wp_enqueue_script(
+            'pochizo-hljs',
+            'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js',
+            [],
+            '11.11.1',
+            true
+        );
+        wp_add_inline_script('pochizo-hljs', <<<'JS'
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof hljs !== 'undefined') {
+    document.querySelectorAll('.entry-content pre code').forEach(function (block) {
+      hljs.highlightElement(block);
+    });
+  }
+  document.querySelectorAll('.entry-content pre').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    if (!code || pre.querySelector('.pz-copy-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pz-copy-btn';
+    btn.textContent = 'Copy';
+    btn.setAttribute('aria-label', 'コードをコピー');
+    btn.addEventListener('click', function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(code.textContent).then(function () {
+        btn.textContent = 'Copied!';
+        btn.classList.add('is-copied');
+        setTimeout(function () {
+          btn.textContent = 'Copy';
+          btn.classList.remove('is-copied');
+        }, 1800);
+      });
+    });
+    pre.appendChild(btn);
+  });
+});
+JS
+        );
+    }
 
     wp_enqueue_style(
         'pochizo-child-style',

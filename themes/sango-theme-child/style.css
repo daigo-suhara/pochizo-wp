@@ -4,7 +4,7 @@ Theme URI: https://www.pochizo.com
 Description: Custom child theme for SANGO on pochizo.com
 Author: Daigo Suhara
 Template: sango-theme
-Version: 1.4.1
+Version: 1.5.0
 */
 
 /* ==========================================================================
@@ -243,14 +243,15 @@ a:hover {
   word-break: break-word;
 }
 
-/* Code Blocks (Dark Slate) */
+/* Code Blocks (Dark Slate + highlight.js + Copy button) */
 .entry-content pre,
 .entry-content .wp-block-code {
+  position: relative;
   background-color: var(--pz-code-bg) !important;
   color: var(--pz-code-text) !important;
   border: 1px solid #1e293b;
   border-radius: 10px;
-  padding: 1.1rem 1.25rem !important;
+  padding: 1.15rem 1.25rem !important;
   margin: 1.4rem 0;
   max-width: 100%;
   overflow-x: auto;
@@ -258,14 +259,49 @@ a:hover {
 }
 
 .entry-content pre code,
-.entry-content .wp-block-code code {
+.entry-content .wp-block-code code,
+.entry-content pre code.hljs {
   font-family: var(--pz-font-mono);
   font-size: 0.875rem;
   line-height: 1.65;
   background: transparent !important;
-  color: inherit !important;
   border: none !important;
   padding: 0 !important;
+}
+
+.entry-content pre .pz-copy-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+  background: rgba(30, 41, 59, 0.85);
+  color: #cbd5e1;
+  font-family: var(--pz-font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity var(--pz-transition), background var(--pz-transition), color var(--pz-transition), border-color var(--pz-transition);
+}
+
+.entry-content pre:hover .pz-copy-btn,
+.entry-content pre .pz-copy-btn:focus {
+  opacity: 1;
+}
+
+.entry-content pre .pz-copy-btn:hover {
+  background: var(--pz-accent);
+  border-color: var(--pz-accent);
+  color: #ffffff;
+}
+
+.entry-content pre .pz-copy-btn.is-copied {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #ffffff;
+  opacity: 1;
 }
 
 /* Blockquote */
@@ -515,6 +551,31 @@ a:hover {
 }
 
 .footer a:hover {
+  color: var(--pz-accent) !important;
+}
+
+/* Mobile Fixed Footer Menu */
+.fixed-menu ul {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--pz-border);
+  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06) !important;
+}
+
+.fixed-menu ul li a {
+  color: var(--pz-text-muted) !important;
+  font-weight: 600;
+}
+
+.fixed-menu ul li a i {
+  color: var(--pz-accent) !important;
+  font-size: 18px !important;
+  margin-bottom: 2px;
+}
+
+.fixed-menu ul li a:active,
+.fixed-menu ul li a:hover {
   color: var(--pz-accent) !important;
 }
 
