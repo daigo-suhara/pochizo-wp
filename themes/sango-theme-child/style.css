@@ -4,11 +4,11 @@ Theme URI: https://www.pochizo.com
 Description: Custom child theme for SANGO on pochizo.com
 Author: Daigo Suhara
 Template: sango-theme
-Version: 1.1.1
+Version: 1.2.0
 */
 
 /* ==========================================================================
-   1. Design Tokens (Modern Light × Slate Indigo)
+   Color-only customization (keep all SANGO default layout & spacing)
    ========================================================================== */
 :root {
   --pz-bg: #f8fafc;
@@ -20,59 +20,32 @@ Version: 1.1.1
   --pz-accent: #3b5bdb;
   --pz-accent-hover: #2f49b5;
   --pz-accent-soft: #eef2ff;
-  --pz-accent-border: #c7d2fe;
-  --pz-border: #e2e8f0;
-  --pz-border-strong: #cbd5e1;
   --pz-code-bg: #0f172a;
   --pz-code-text: #e2e8f0;
-  --pz-radius: 12px;
-  --pz-radius-sm: 8px;
-  --pz-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(15, 23, 42, 0.03);
-  --pz-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --pz-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --pz-transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Override SANGO preset main colors cleanly */
+  /* SANGO preset color variables */
   --wp--preset--color--sango-main: #3b5bdb;
   --wp--preset--color--sango-pastel: #eef2ff;
   --wp--preset--color--sango-accent: #4f46e5;
 }
 
-/* ==========================================================================
-   2. Base & Subtle Grid Canvas
-   ========================================================================== */
-html {
-  scroll-behavior: smooth;
-}
-
+/* Base */
 body {
   background-color: var(--pz-bg) !important;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
-  background-size: 32px 32px;
   color: var(--pz-text);
-  -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: var(--pz-accent);
-  transition: color var(--pz-transition), opacity var(--pz-transition);
 }
 
 a:hover {
   color: var(--pz-accent-hover);
 }
 
-/* ==========================================================================
-   3. Header & Navigation (preserve SANGO layout & height)
-   ========================================================================== */
+/* Header */
 .header {
-  background: rgba(255, 255, 255, 0.9) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--pz-border);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  background-color: var(--pz-surface) !important;
 }
 
 .header .logo a,
@@ -89,47 +62,9 @@ a:hover {
   color: var(--pz-accent) !important;
 }
 
-.header .logo {
-  letter-spacing: -0.02em;
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   4. Post Cards (preserve SANGO grid spacing)
-   ========================================================================== */
-.c_linkto {
-  background: var(--pz-surface) !important;
-  border: 1px solid var(--pz-border) !important;
-  border-radius: var(--pz-radius) !important;
-  box-shadow: var(--pz-shadow-sm) !important;
-  transition: transform var(--pz-transition), box-shadow var(--pz-transition), border-color var(--pz-transition) !important;
-}
-
-.c_linkto:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--pz-shadow-md) !important;
-  border-color: var(--pz-accent-border) !important;
-}
-
-.c_linkto_img_wrap {
-  overflow: hidden;
-  border-top-left-radius: calc(var(--pz-radius) - 1px);
-  border-top-right-radius: calc(var(--pz-radius) - 1px);
-  background: var(--pz-surface-subtle);
-}
-
-.c_linkto_img_wrap img {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.c_linkto:hover .c_linkto_img_wrap img {
-  transform: scale(1.04);
-}
-
+/* Cards & Meta */
 .c_linkto_text h2 {
   color: var(--pz-text);
-  font-weight: 700;
-  line-height: 1.45;
 }
 
 .c_linkto:hover .c_linkto_text h2 {
@@ -137,14 +72,8 @@ a:hover {
 }
 
 .cat-name {
-  background: var(--pz-accent) !important;
+  background-color: var(--pz-accent) !important;
   color: #ffffff !important;
-  border-radius: 999px !important;
-  font-size: 0.72rem !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.02em;
-  padding: 2px 10px !important;
-  box-shadow: 0 2px 6px rgba(59, 91, 219, 0.22);
 }
 
 .pubdate,
@@ -152,278 +81,83 @@ a:hover {
   color: var(--pz-text-subtle) !important;
 }
 
-/* ==========================================================================
-   5. Single Post & Page (preserve SANGO inner paddings)
-   ========================================================================== */
-.single .entry,
-.page .entry {
-  background: var(--pz-surface);
-  border: 1px solid var(--pz-border);
-  border-radius: var(--pz-radius);
-  box-shadow: var(--pz-shadow-sm);
-}
-
-.entry-title.single-title {
-  color: var(--pz-text);
-  font-weight: 800;
-  line-height: 1.38;
-  letter-spacing: -0.02em;
-}
-
-.breadcrumb,
-.breadcrumb a {
-  color: var(--pz-text-subtle) !important;
-}
-
-.breadcrumb a:hover {
-  color: var(--pz-accent) !important;
-}
-
-/* ==========================================================================
-   6. Entry Typography & Content Elements
-   ========================================================================== */
+/* Entry & Headings */
+.entry-title.single-title,
 .entry-content {
   color: var(--pz-text);
-  line-height: 1.85;
-  word-break: break-word;
 }
 
 .entry-content a {
   color: var(--pz-accent);
-  text-decoration: underline;
-  text-decoration-color: var(--pz-accent-border);
-  text-underline-offset: 3px;
 }
 
 .entry-content a:hover {
   color: var(--pz-accent-hover);
-  text-decoration-color: var(--pz-accent-hover);
 }
 
-/* Headings */
 .entry-content h2 {
-  background: var(--pz-surface-subtle) !important;
+  background-color: var(--pz-surface-subtle) !important;
   color: var(--pz-text) !important;
-  border: none !important;
-  border-left: 4px solid var(--pz-accent) !important;
-  border-radius: 0 var(--pz-radius-sm) var(--pz-radius-sm) 0 !important;
-  padding: 0.6em 0.95em !important;
-  font-weight: 700;
-  line-height: 1.45;
+  border-color: var(--pz-accent) !important;
 }
 
 .entry-content h3 {
-  background: transparent !important;
   color: var(--pz-text) !important;
-  border: none !important;
-  border-bottom: 2px solid var(--pz-border) !important;
-  padding: 0 0 0.35em !important;
-  font-weight: 700;
+  border-color: var(--pz-accent) !important;
 }
 
-.entry-content h4 {
-  color: var(--pz-text) !important;
-  font-weight: 700;
-}
-
-/* Inline Code */
+/* Code */
 .entry-content :not(pre) > code {
-  font-family: var(--pz-font-mono);
-  font-size: 0.86em;
-  background: var(--pz-accent-soft);
+  background-color: var(--pz-accent-soft);
   color: var(--pz-accent-hover);
-  border: 1px solid var(--pz-accent-border);
-  border-radius: 6px;
-  padding: 0.12em 0.42em;
-  word-break: break-word;
 }
 
-/* Code Blocks (Dark Slate) */
 .entry-content pre,
 .entry-content .wp-block-code {
-  background: var(--pz-code-bg) !important;
+  background-color: var(--pz-code-bg) !important;
   color: var(--pz-code-text) !important;
-  border: 1px solid #1e293b;
-  border-radius: 10px;
-  padding: 1.1rem 1.25rem !important;
-  margin: 1.4rem 0;
-  overflow-x: auto;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
 }
 
 .entry-content pre code,
 .entry-content .wp-block-code code {
-  font-family: var(--pz-font-mono);
-  font-size: 0.875rem;
-  line-height: 1.65;
   background: transparent !important;
   color: inherit !important;
-  border: none !important;
-  padding: 0 !important;
 }
 
-/* Blockquote */
+/* Blockquote & Table */
 .entry-content blockquote,
 .entry-content .wp-block-quote {
-  background: var(--pz-surface-subtle) !important;
-  border-left: 4px solid var(--pz-accent) !important;
-  border-radius: 0 var(--pz-radius-sm) var(--pz-radius-sm) 0;
+  background-color: var(--pz-surface-subtle) !important;
+  border-color: var(--pz-accent) !important;
   color: var(--pz-text-muted);
-  padding: 0.9rem 1.2rem !important;
-}
-
-/* Tables */
-.entry-content .wp-block-table {
-  overflow-x: auto;
-}
-
-.entry-content table {
-  width: 100%;
-  border-collapse: collapse;
-  border: 1px solid var(--pz-border);
-  font-size: 0.94rem;
 }
 
 .entry-content th {
-  background: var(--pz-surface-subtle) !important;
+  background-color: var(--pz-surface-subtle) !important;
   color: var(--pz-text) !important;
-  font-weight: 700;
-  text-align: left;
-  padding: 0.65rem 0.85rem;
-  border-bottom: 1px solid var(--pz-border-strong);
 }
 
-.entry-content td {
-  padding: 0.65rem 0.85rem;
-  border-bottom: 1px solid var(--pz-border);
-}
-
-.entry-content tbody tr:hover {
-  background: #f8fafc;
-}
-
-/* Images & Gallery */
-.entry-content img {
-  border-radius: 8px;
-}
-
-.entry-content .wp-block-gallery .wp-block-image {
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.entry-content .wp-block-gallery .wp-block-image img {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.entry-content .wp-block-gallery .wp-block-image:hover img {
-  transform: scale(1.04);
-}
-
-/* ==========================================================================
-   7. Sidebar & Widgets (align widths & avoid double padding)
-   ========================================================================== */
-.sidebar .widget {
-  background: var(--pz-surface);
-  border: 1px solid var(--pz-border);
-  border-radius: var(--pz-radius);
-  box-shadow: var(--pz-shadow-sm);
-  margin: 0 0 18px !important;
-  overflow: hidden;
-}
-
-.sidebar .widget_block {
-  padding: 1.1rem 1.25rem;
-}
-
-.sidebar .widget_block .wp-block-heading,
-.sidebar .widgettitle {
-  background: transparent !important;
-  color: var(--pz-text) !important;
-  border-bottom: 1px solid var(--pz-border);
-  font-weight: 700;
-}
-
-.sidebar .widget_block .wp-block-heading {
-  font-size: 0.98rem;
-  padding-bottom: 0.45rem;
-  margin: 0 0 0.85rem;
-}
-
-.sidebar input[type="search"],
-.searchform__input,
-.wp-block-search__input {
-  border: 1px solid var(--pz-border-strong) !important;
-  border-radius: var(--pz-radius-sm) !important;
-  background: var(--pz-bg);
-  color: var(--pz-text);
-  transition: border-color var(--pz-transition), box-shadow var(--pz-transition);
-}
-
-.sidebar input[type="search"]:focus,
-.searchform__input:focus,
-.wp-block-search__input:focus {
-  outline: none;
-  border-color: var(--pz-accent) !important;
-  box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.15);
-}
-
+/* Sidebar, Search & Pagination */
 .wp-block-search__button,
 .searchform__submit {
-  background: var(--pz-accent) !important;
+  background-color: var(--pz-accent) !important;
   color: #ffffff !important;
-  border: none !important;
-  border-radius: var(--pz-radius-sm) !important;
-  font-weight: 600;
 }
 
 .wp-block-search__button:hover,
 .searchform__submit:hover {
-  background: var(--pz-accent-hover) !important;
-}
-
-/* ==========================================================================
-   8. Pagination & Tags
-   ========================================================================== */
-.pagination .page-numbers {
-  background: var(--pz-surface);
-  color: var(--pz-text-muted);
-  border: 1px solid var(--pz-border);
-  border-radius: var(--pz-radius-sm) !important;
-  box-shadow: var(--pz-shadow-sm);
-}
-
-.pagination .page-numbers:hover {
-  border-color: var(--pz-accent);
-  color: var(--pz-accent);
+  background-color: var(--pz-accent-hover) !important;
 }
 
 .pagination .page-numbers.current {
-  background: var(--pz-accent) !important;
-  border-color: var(--pz-accent) !important;
+  background-color: var(--pz-accent) !important;
   color: #ffffff !important;
 }
 
-.meta-tag a {
-  background: var(--pz-surface-subtle) !important;
-  color: var(--pz-text-muted) !important;
-  border: 1px solid var(--pz-border);
-  border-radius: 999px !important;
-}
-
-.meta-tag a:hover {
-  background: var(--pz-accent-soft) !important;
-  border-color: var(--pz-accent-border);
-  color: var(--pz-accent) !important;
-}
-
-/* ==========================================================================
-   9. Footer
-   ========================================================================== */
+/* Footer */
 .footer {
-  background: var(--pz-surface) !important;
+  background-color: var(--pz-surface) !important;
   color: var(--pz-text-muted) !important;
-  border-top: 1px solid var(--pz-border);
 }
 
 .footer a,
@@ -434,20 +168,4 @@ a:hover {
 
 .footer a:hover {
   color: var(--pz-accent) !important;
-}
-
-/* ==========================================================================
-   10. Responsive Tweaks
-   ========================================================================== */
-@media (max-width: 767px) {
-  .single .entry,
-  .page .entry {
-    border-radius: 0;
-    border-left: none;
-    border-right: none;
-  }
-
-  .entry-content table {
-    font-size: 0.85rem;
-  }
 }
