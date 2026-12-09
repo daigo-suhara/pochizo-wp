@@ -4,7 +4,7 @@ Theme URI: https://www.pochizo.com
 Description: Custom child theme for SANGO on pochizo.com
 Author: Daigo Suhara
 Template: sango-theme
-Version: 1.8.5
+Version: 1.8.6
 */
 
 /* ==========================================================================
@@ -40,13 +40,13 @@ Version: 1.8.5
   --pz-radius: 16px;
   --pz-radius-sm: 10px;
   --pz-shadow-sm: 0 2px 8px rgba(40, 167, 225, 0.08), 0 1px 3px rgba(43, 52, 69, 0.04);
-  --pz-shadow-md: 0 10px 26px rgba(40, 167, 225, 0.14), 0 4px 10px rgba(255, 107, 157, 0.08);
+  --pz-shadow-md: 0 10px 26px rgba(40, 167, 225, 0.14), 0 4px 10px rgba(46, 196, 182, 0.08);
   --pz-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --pz-transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 
   --wp--preset--color--sango-main: #28a7e1;
   --wp--preset--color--sango-pastel: #eaf6fd;
-  --wp--preset--color--sango-accent: #ff6b9d;
+  --wp--preset--color--sango-accent: #2ec4b6;
   --wp--custom--entry--gap: 20px;
 }
 
@@ -61,7 +61,7 @@ body {
   background-color: var(--pz-bg) !important;
   background-image:
     radial-gradient(rgba(40, 167, 225, 0.14) 2px, transparent 2px),
-    radial-gradient(rgba(255, 107, 157, 0.13) 2px, transparent 2px),
+    radial-gradient(rgba(46, 196, 182, 0.13) 2px, transparent 2px),
     radial-gradient(rgba(255, 183, 3, 0.15) 1.5px, transparent 1.5px);
   background-size: 48px 48px, 48px 48px, 72px 72px;
   background-position: 0 0, 24px 24px, 12px 36px;
@@ -75,7 +75,7 @@ a {
 }
 
 a:hover {
-  color: var(--pz-pink);
+  color: var(--pz-blue-hover);
 }
 
 #main {
@@ -165,8 +165,8 @@ a:hover {
 }
 
 .cat-name.catid7 {
-  background-color: var(--pz-pink) !important;
-  box-shadow: 0 3px 8px rgba(255, 107, 157, 0.3);
+  background-color: var(--pz-mint) !important;
+  box-shadow: 0 3px 8px rgba(46, 196, 182, 0.28);
 }
 
 .cat-name.catid9 {
@@ -202,7 +202,7 @@ a:hover {
 }
 
 .breadcrumb a:hover {
-  color: var(--pz-pink) !important;
+  color: var(--pz-blue) !important;
 }
 
 /* ==========================================================================
@@ -222,16 +222,16 @@ a:hover {
 }
 
 .entry-content a:hover {
-  color: var(--pz-pink);
-  text-decoration-color: var(--pz-pink);
+  color: var(--pz-blue-hover);
+  text-decoration-color: var(--pz-blue-hover);
 }
 
 .entry-content :not(pre) > code {
   font-family: var(--pz-font-mono);
   font-size: 0.86em;
-  background-color: var(--pz-pink-soft);
-  color: #d6336c;
-  border: 1px solid #ffd1e0;
+  background-color: var(--pz-blue-soft);
+  color: var(--pz-blue-hover);
+  border: 1px solid var(--pz-blue-border);
   border-radius: 6px;
   padding: 0.12em 0.45em;
   word-break: break-word;
@@ -359,7 +359,14 @@ a:hover {
 /* ==========================================================================
    8. Pagination & Tags
    ========================================================================== */
-.pagination .page-numbers {
+.pagination ul.page-numbers {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.pagination a.page-numbers,
+.pagination span.page-numbers {
   background: var(--pz-surface);
   color: var(--pz-text-muted);
   border: 2px solid var(--pz-border);
@@ -367,12 +374,12 @@ a:hover {
   box-shadow: var(--pz-shadow-sm);
 }
 
-.pagination .page-numbers:hover {
-  border-color: var(--pz-pink);
-  color: var(--pz-pink);
+.pagination a.page-numbers:hover {
+  border-color: var(--pz-blue);
+  color: var(--pz-blue);
 }
 
-.pagination .page-numbers.current {
+.pagination span.page-numbers.current {
   background-color: var(--pz-blue) !important;
   border-color: var(--pz-blue) !important;
   color: #ffffff !important;
@@ -387,9 +394,9 @@ a:hover {
 }
 
 .meta-tag a:hover {
-  background-color: var(--pz-pink-soft) !important;
-  border-color: #ffd1e0;
-  color: var(--pz-pink) !important;
+  background-color: var(--pz-blue-soft) !important;
+  border-color: var(--pz-blue-border);
+  color: var(--pz-blue) !important;
 }
 
 /* ==========================================================================
@@ -436,7 +443,7 @@ a:hover {
 }
 
 .footer .footer-menu nav a:hover {
-  color: var(--pz-pink) !important;
+  color: var(--pz-blue) !important;
 }
 
 .footer .copyright {
@@ -454,7 +461,7 @@ a:hover {
 }
 
 .footer a:hover {
-  color: var(--pz-pink) !important;
+  color: var(--pz-blue) !important;
 }
 
 /* ==========================================================================
